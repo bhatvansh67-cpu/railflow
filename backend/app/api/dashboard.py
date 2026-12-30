@@ -3,10 +3,21 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from app.database.connection import get_db
-from app.models.models import MaintenanceRequest, BlockPlan, User
-from app.auth.dependencies import require_engineer, require_officer
+from app.models.models import MaintenanceRequest, BlockPlan, BlockExecution, User
+from app.auth.dependencies import get_current_user, require_engineer, require_officer
+from app.services.insights import compute_operational_insights
 
 router = APIRouter(prefix="/api/dashboard", tags=["dashboard"])
+
+
+@router.get("/insights")
+def operational_insights(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    """Aggregated approval, replanning, risk and field-execution KPIs."""
+    return compute_operational_insights(
+        db.query(MaintenanceRequest).all(),
+        db.query(BlockPlan).all(),
+        db.query(BlockExecution).all(),
+    )
 
 
 @router.get("/engineer")

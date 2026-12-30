@@ -68,6 +68,7 @@ OFFICER approves → PUBLISHED MAINTENANCE BLOCK
 - **Dynamic Re-Planning**: Live premium-train conflict triggers automatic AI re-planning, routed to the officer for re-approval
 - **Live Weather Advisory**: Open-Meteo integration feeds current conditions into the plan risk report
 - **Demo Mode**: Works without external API keys using deterministic agents
+- **Operational Insights API**: `GET /api/dashboard/insights` returns approval rate, replanning rate, risk-band breakdown and field-execution KPIs aggregated from requests, plans and block executions
 
 ## Quick Start
 
